@@ -1,0 +1,12 @@
+#!/bin/bash
+# Show or set the D-Bus "POST complete" flag that stands in for the missing
+# BIOS_POST_CMPLT GPIO (x86-power-control uses it for OperatingSystem state).
+#   md90-post-complete            # show
+#   md90-post-complete true|false # set
+OBJ=/xyz/openbmc_project/control/host0/post_complete
+IF=xyz.openbmc_project.Object.Enable
+if [ -z "$1" ]; then
+    busctl get-property xyz.openbmc_project.Settings $OBJ $IF Enabled
+else
+    busctl set-property xyz.openbmc_project.Settings $OBJ $IF Enabled b "$1"
+fi

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Read-only I2C survey. Skips i2c2 (Intel ME), i2c3 (PSU PMBus shared with
+# the ME) and i2c10/i2c11 (CPU VRs) unless you name them explicitly.
+#   md90-i2c-scan            # safe default set
+#   md90-i2c-scan 3 10       # explicit buses
+BUSES="${*:-0 1 4 5 6 7 8 12}"
+for b in $BUSES; do
+    [ -e /dev/i2c-$b ] || { echo "i2c-$b: not present"; continue; }
+    echo "=== i2c-$b ==="
+    i2cdetect -y -r "$b"
+done

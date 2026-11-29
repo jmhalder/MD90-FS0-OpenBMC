@@ -1,0 +1,18 @@
+#!/bin/bash
+# Store the BMC MAC addresses in the u-boot environment.
+#   md90-set-mac <shared/NC-SI MAC (eth0)> <dedicated MAC (eth1)>
+# Take them from the board label or from the vendor firmware before you
+# flash (ipmitool lan print 1 / lan print 8, or the vendor web UI).
+# Without this, u-boot picks random MACs and the BMC gets a new DHCP lease
+# on every boot.
+set -e
+re='^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$'
+if [ $# -ne 2 ] || ! [[ $1 =~ $re ]] || ! [[ $2 =~ $re ]]; then
+    echo "usage: $0 <eth0-ncsi-mac> <eth1-dedicated-mac>" >&2
+    exit 1
+fi
+fw_setenv ethaddr "$1"
+fw_setenv eth1addr "$2"
+echo "Saved. Current values:"
+fw_printenv ethaddr eth1addr
+echo "Reboot the BMC (reboot) for them to take effect."

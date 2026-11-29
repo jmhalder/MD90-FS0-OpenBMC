@@ -1,0 +1,344 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/*
+ * Gigabyte MD90-FS0 (a.k.a. Penguin Computing Relion 1900g) BMC
+ *
+ * ASPEED AST2400, 128 MiB DDR, 32 MiB SPI NOR on FMC CS0.
+ * Host: dual Intel Xeon E5-2600 v3/v4 (Grantley / C612 PCH).
+ *
+ * Board wiring was recovered from the vendor Avocent MergePoint EMS 4.88
+ * image (IO_fl.bin / IX_fl.bin / IS_fl.bin tables and the fullfw daemon).
+ * See meta-gigabyte/docs/HARDWARE.md for the evidence behind every pin.
+ * Items marked VERIFY are inferred, not measured.
+ */
+/dts-v1/;
+
+#include "aspeed-g4.dtsi"
+#include <dt-bindings/gpio/aspeed-gpio.h>
+#include <dt-bindings/i2c/i2c.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+/ {
+	model = "Gigabyte MD90-FS0 BMC";
+	compatible = "gigabyte,md90-fs0-bmc", "aspeed,ast2400";
+
+	aliases {
+		/* u-boot patches local-mac-address from ethaddr/eth1addr */
+		ethernet0 = &mac0;
+		ethernet1 = &mac1;
+	};
+
+	chosen {
+		stdout-path = &uart5;
+		bootargs = "console=ttyS4,115200 earlycon";
+	};
+
+	memory@40000000 {
+		reg = <0x40000000 0x8000000>;	/* 128 MiB */
+	};
+
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		/* Vendor kernel ran with mem=120M: top 8 MiB is the VGA frame buffer */
+		vga_memory: framebuffer@47800000 {
+			no-map;
+			reg = <0x47800000 0x00800000>;
+		};
+
+		/*
+		 * KVM capture buffers (2 x 4 bytes/pixel + JPEG output). 24 MiB
+		 * covers 1920x1200. "reusable" = CMA: the kernel lends it to
+		 * movable allocations while KVM is idle, so it is not lost RAM.
+		 */
+		video_engine_memory: jpegbuffer {
+			size = <0x01800000>;
+			compatible = "shared-dma-pool";
+			reusable;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		/* Polarities are VERIFY: taken from the vendor LED table flags */
+		led-heartbeat {
+			label = "heartbeat";
+			gpios = <&gpio ASPEED_GPIO(G, 0) GPIO_ACTIVE_LOW>;
+		};
+
+		led-identify {
+			label = "identify";
+			gpios = <&gpio ASPEED_GPIO(G, 1) GPIO_ACTIVE_LOW>;
+		};
+
+		led-status {
+			label = "status";
+			gpios = <&gpio ASPEED_GPIO(G, 2) GPIO_ACTIVE_HIGH>;
+		};
+
+		led-fault {
+			label = "fault";
+			gpios = <&gpio ASPEED_GPIO(G, 3) GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	iio-hwmon {
+		compatible = "iio-hwmon";
+		io-channels = <&adc 0>, <&adc 1>, <&adc 2>, <&adc 3>,
+			      <&adc 4>, <&adc 5>, <&adc 6>, <&adc 7>,
+			      <&adc 8>, <&adc 9>, <&adc 10>, <&adc 11>,
+			      <&adc 12>, <&adc 13>, <&adc 14>, <&adc 15>;
+	};
+};
+
+&fmc {
+	status = "okay";
+
+	flash@0 {
+		status = "okay";
+		label = "bmc";
+		m25p,fast-read;
+#include "openbmc-flash-layout.dtsi"
+	};
+};
+
+/*
+ * &spi (SPI1) is wired to the host BIOS flash. It is deliberately left
+ * disabled: muxing it to the BMC takes the BIOS chip away from the PCH and
+ * the host will not boot. Enable it only for an explicit BIOS-flash recipe.
+ */
+
+&pinctrl {
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_vgahs_default &pinctrl_vgavs_default
+		     &pinctrl_ddcclk_default &pinctrl_ddcdat_default>;
+};
+
+&gpio {
+	gpio-line-names =
+	/*A0-A7*/	"","","","","","","","",
+	/*B0-B7*/	"","","","","PLTRST_N","","","",
+	/*C0-C7*/	"","","","","","","","",
+	/*D0-D7*/	"POWER_BUTTON","POWER_OUT","RESET_BUTTON","RESET_OUT","","NMI_OUT","","",
+	/*E0-E7*/	"","","","","","","","",
+	/*F0-F7*/	"","","","","","","","",
+	/*G0-G7*/	"","","","","","","","",
+	/*H0-H7*/	"PS_PWROK","","","","","","","",
+	/*I0-I7*/	"","","","","","","","",
+	/*J0-J7*/	"","","","","","","","",
+	/*K0-K7*/	"","","","","","","","",
+	/*L0-L7*/	"","","","","","","","",
+	/*M0-M7*/	"","","","","","","","",
+	/*N0-N7*/	"","","","","","","","",
+	/*O0-O7*/	"","","","","","","","",
+	/*P0-P7*/	"","","","","VBAT_SENSE_EN","","","",
+	/*Q0-Q7*/	"","","","","","","ID_BUTTON","CHASSIS_INTRUSION",
+	/*R0-R7*/	"","","","","","","","",
+	/*S0-S7*/	"","","","","","","","",
+	/*T0-T7*/	"","","","","","","","",
+	/*U0-U7*/	"","","","","","","","",
+	/*V0-V7*/	"","","","","","","","",
+	/*W0-W7*/	"","","","","","","","",
+	/*X0-X7*/	"","","","","","","","",
+	/*Y0-Y7*/	"","","","","","","","",
+	/*Z0-Z7*/	"","","","","","","","",
+	/*AA0-AA7*/	"","","","","","","","",
+	/*AB0-AB3*/	"","","","";
+};
+
+&video {
+	/* KVM: captures the AST2400's own VGA output (the host's onboard VGA) */
+	status = "okay";
+	memory-region = <&video_engine_memory>;
+};
+
+&vhub {
+	/*
+	 * USB port 1 in device mode: KVM keyboard/mouse (HID gadget) and
+	 * virtual media (mass-storage gadget), like the vendor's
+	 * g_kbdmouse / g_mass_storage modules.
+	 */
+	status = "okay";
+};
+
+&uart5 {
+	/* BMC debug console (ttyS4), 115200 8N1 */
+	status = "okay";
+};
+
+&vuart {
+	/* Host SOL console. Vendor aess_vuartdrv default: I/O 0x3f8, SIRQ 4 */
+	status = "okay";
+	aspeed,lpc-io-reg = <0x3f8>;
+	aspeed,lpc-interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
+};
+
+&lpc {
+	/* In-band IPMI: the BIOS talks KCS at 0xca2 (vendor IO table class 2) */
+	kcs3: kcs@2c {
+		compatible = "aspeed,ast2400-kcs-bmc-v2";
+		reg = <0x2c 0x1>, <0x38 0x1>, <0x44 0x1>;
+		interrupts = <8>;
+		clocks = <&syscon ASPEED_CLK_GATE_LCLK>;
+		aspeed,lpc-io-reg = <0xca2>;
+		status = "okay";
+	};
+};
+
+&lpc_snoop {
+	/* BIOS POST codes */
+	status = "okay";
+	snoop-ports = <0x80>;
+};
+
+&mac0 {
+	/* Shared NIC: NC-SI to the onboard Intel I350 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_rmii1_default>;
+	use-ncsi;
+};
+
+&mac1 {
+	/* Dedicated management port: RGMII PHY on MDIO2 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_rgmii2_default &pinctrl_mdio2_default>;
+};
+
+&adc {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_adc0_default &pinctrl_adc1_default
+		     &pinctrl_adc2_default &pinctrl_adc3_default
+		     &pinctrl_adc4_default &pinctrl_adc5_default
+		     &pinctrl_adc6_default &pinctrl_adc7_default
+		     &pinctrl_adc8_default &pinctrl_adc9_default
+		     &pinctrl_adc10_default &pinctrl_adc11_default
+		     &pinctrl_adc12_default &pinctrl_adc13_default
+		     &pinctrl_adc14_default &pinctrl_adc15_default>;
+};
+
+&pwm_tacho {
+	/*
+	 * Vendor firmware configures PWM0-6 and TACH0-6:
+	 *   tach0 CPU0_FAN, tach1 CPU1_FAN, tach2-6 SYS_FAN1-5.
+	 * The PWM->header pairing is VERIFY (all PWMs are driven as one zone).
+	 */
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_pwm0_default &pinctrl_pwm1_default
+		     &pinctrl_pwm2_default &pinctrl_pwm3_default
+		     &pinctrl_pwm4_default &pinctrl_pwm5_default
+		     &pinctrl_pwm6_default>;
+
+	fan@0 {
+		reg = <0x00>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x00>;
+	};
+
+	fan@1 {
+		reg = <0x01>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x01>;
+	};
+
+	fan@2 {
+		reg = <0x02>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x02>;
+	};
+
+	fan@3 {
+		reg = <0x03>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x03>;
+	};
+
+	fan@4 {
+		reg = <0x04>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x04>;
+	};
+
+	fan@5 {
+		reg = <0x05>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x05>;
+	};
+
+	fan@6 {
+		reg = <0x06>;
+		aspeed,fan-tach-ch = /bits/ 8 <0x06>;
+	};
+};
+
+&peci0 {
+	/* CPU0 @0x30, CPU1 @0x31. VERIFY: vendor fw read CPU temps via the ME */
+	status = "okay";
+};
+
+/*
+ * I2C. Vendor bus numbers are 0-based and match Linux i2cN.
+ * Not enabled: i2c9 (its pins GPIOC0/C1 are GPIO outputs on this board) and
+ * i2c13 (GPIOQ4/Q5 appear in the vendor GPIO table).
+ */
+&i2c0 {
+	status = "okay";
+};
+
+&i2c1 {
+	status = "okay";
+};
+
+&i2c2 {
+	/* SMLink0 to the PCH Management Engine (ME @ 0x2c 8-bit / 0x16) */
+	status = "okay";
+	multi-master;
+
+	ipmb@10 {
+		compatible = "ipmb-dev";
+		reg = <(0x10 | I2C_OWN_SLAVE_ADDRESS)>;
+		i2c-protocol;
+	};
+};
+
+&i2c3 {
+	/* PSU PMBus (0x58/0x59), arbitrated with the ME via GPIOA0/A1 */
+	status = "okay";
+};
+
+&i2c4 {
+	/* Board temperature sensors at 0x4c-0x4f (see entity-manager config) */
+	status = "okay";
+};
+
+&i2c5 {
+	/* Front-panel / LAN temperature sensors at 0x4e/0x4f */
+	status = "okay";
+};
+
+&i2c6 {
+	status = "okay";
+};
+
+&i2c7 {
+	/* Gigabyte "DSC2.0" SKU EEPROM at 0x51 */
+	status = "okay";
+};
+
+&i2c8 {
+	status = "okay";
+};
+
+&i2c10 {
+	/* CPU0 VR (0x70) and DIMM VRs - read-only use only */
+	status = "okay";
+};
+
+&i2c11 {
+	/* CPU1 VR (0x70) and DIMM VRs */
+	status = "okay";
+};
+
+&i2c12 {
+	status = "okay";
+};
+

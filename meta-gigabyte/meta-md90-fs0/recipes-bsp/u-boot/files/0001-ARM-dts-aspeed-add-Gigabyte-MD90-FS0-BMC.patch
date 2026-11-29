@@ -1,0 +1,116 @@
+From 49e33d9f643ca53733de647648d838a133f18bab Mon Sep 17 00:00:00 2001
+From: OpenBMC MD90-FS0 port <noreply@example.com>
+Date: Sat, 28 Nov 2026 15:08:06 -0600
+Subject: [PATCH] ARM: dts: aspeed: add Gigabyte MD90-FS0 BMC
+
+AST2400 with 128 MiB DDR and a 32 MiB SPI NOR on FMC CS0.
+MAC0 is NC-SI to the onboard Intel I350, MAC1 is the dedicated RGMII
+management port. SPI1 (host BIOS flash) is intentionally left alone.
+
+Upstream-Status: Inappropriate [board-specific, not submitted to openbmc/u-boot]
+Signed-off-by: OpenBMC MD90-FS0 port <noreply@example.com>
+---
+ arch/arm/dts/Makefile                     |  1 +
+ arch/arm/dts/ast2400-gigabyte-md90fs0.dts | 78 +++++++++++++++++++++++
+ 2 files changed, 79 insertions(+)
+ create mode 100644 arch/arm/dts/ast2400-gigabyte-md90fs0.dts
+
+diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
+index dbb2faf..255dd63 100755
+--- a/arch/arm/dts/Makefile
++++ b/arch/arm/dts/Makefile
+@@ -677,6 +677,7 @@ dtb-$(CONFIG_ARCH_BCM6858) += \
+ dtb-$(CONFIG_ARCH_ASPEED) += \
+ 	ast2400-ahe-50dc.dtb \
+ 	ast2400-evb.dtb \
++	ast2400-gigabyte-md90fs0.dtb \
+ 	ast2400-palmetto.dtb \
+ 	ast2500-evb.dtb \
+ 	ast2500-genesis3.dtb \
+diff --git a/arch/arm/dts/ast2400-gigabyte-md90fs0.dts b/arch/arm/dts/ast2400-gigabyte-md90fs0.dts
+new file mode 100644
+index 0000000..967ce34
+--- /dev/null
++++ b/arch/arm/dts/ast2400-gigabyte-md90fs0.dts
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Gigabyte MD90-FS0 BMC (AST2400, 128 MiB, 32 MiB SPI NOR)
++ *
++ * Differences from ast2400-evb:
++ *  - only FMC CS0 is enabled
++ *  - SPI1 is NOT touched: on this board it is the host BIOS flash, and
++ *    muxing it to the BMC would prevent the host from booting
++ *  - MAC0 is NC-SI (RMII) to the Intel I350, MAC1 is the dedicated RGMII port
++ */
++/dts-v1/;
++
++#include "ast2400-u-boot.dtsi"
++
++/ {
++	model = "Gigabyte MD90-FS0 BMC";
++	compatible = "gigabyte,md90-fs0-bmc", "aspeed,ast2400";
++
++	memory@40000000 {
++		device_type = "memory";
++		reg = <0x40000000 0x8000000>;
++	};
++
++	chosen {
++		stdout-path = &uart5;
++	};
++
++	aliases {
++		spi0 = &fmc;
++		ethernet0 = &mac0;
++		ethernet1 = &mac1;
++	};
++};
++
++&uart5 {
++	u-boot,dm-pre-reloc;
++	status = "okay";
++};
++
++&sdrammc {
++	clock-frequency = <200000000>;
++};
++
++&wdt1 {
++	u-boot,dm-pre-reloc;
++	status = "okay";
++};
++
++&wdt2 {
++	u-boot,dm-pre-reloc;
++	status = "okay";
++};
++
++&mac0 {
++	status = "okay";
++	phy-mode = "NC-SI";
++	use-ncsi;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_rmii1_default>;
++};
++
++&mac1 {
++	status = "okay";
++	phy-mode = "rgmii";
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_mac2link_default &pinctrl_mdio2_default>;
++};
++
++&fmc {
++	status = "okay";
++
++	flash@0 {
++		status = "okay";
++		spi-max-frequency = <50000000>;
++		spi-tx-bus-width = <2>;
++		spi-rx-bus-width = <2>;
++	};
++};
+-- 
+2.43.0
+

@@ -1,0 +1,8 @@
+Gigabyte MD90-FS0 (Penguin Relion 1900g), AST2400 BMC.
+
+Common targets are:
+    obmc-phosphor-image
+
+Images land in tmp/deploy/images/md90-fs0/:
+    image-bmc                          full 32 MiB flash image (socflash / first install)
+    obmc-phosphor-image-md90-fs0.static.mtd.tar   web/Redfish code update

@@ -1,0 +1,9 @@
+# The MD90-FS0 has no BIOS "POST complete" GPIO wired to the BMC (the vendor
+# firmware infers POST state from port-80 codes).  x86-power-control requires
+# a PostComplete signal, so it is backed by this D-Bus setting instead.
+# Anything (a script, ipmitool, Redfish) can flip it; see docs/HARDWARE.md.
+/xyz/openbmc_project/control/host0/post_complete:
+    - Interface: xyz.openbmc_project.Object.Enable
+      Properties:
+          Enabled:
+              Default: 'false'

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Enable (or disable) the motherboard I2C temperature sensors.
+# Their bus/address come from the vendor tables; the chip type (TMP75) is a
+# guess, so they are opt-in. Check `md90-i2c-scan 4 5` first.
+#   md90-enable-i2c-temps        # enable
+#   md90-enable-i2c-temps off    # disable
+set -e
+SRC=/usr/share/md90-fs0-tools/md90-fs0-i2c-temps.json
+DST=/etc/entity-manager/configurations/md90-fs0-i2c-temps.json
+if [ "$1" = "off" ]; then
+    rm -f "$DST"
+else
+    mkdir -p "$(dirname "$DST")"
+    cp "$SRC" "$DST"
+fi
+systemctl restart xyz.openbmc_project.EntityManager.service
+echo "Done. Sensors appear under /xyz/openbmc_project/sensors/temperature/ within ~30 s."

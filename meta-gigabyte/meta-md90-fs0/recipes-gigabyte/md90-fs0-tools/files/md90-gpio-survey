@@ -1,0 +1,64 @@
+#!/bin/bash
+# Snapshot every AST2400 GPIO pin level WITHOUT changing pin direction
+# (reads the GPIO data registers through /dev/mem).
+#
+#   md90-gpio-survey > off.txt      # host powered off
+#   obmcutil poweron; sleep 60
+#   md90-gpio-survey > on.txt       # host in BIOS/OS
+#   diff off.txt on.txt             # PS_PWROK (GPIOH0) etc. should flip
+#
+# Also useful with a button held down (power/reset/ID) to confirm inputs.
+set -e
+
+if ! dd if=/dev/mem bs=4 count=1 skip=$(( 0x1e6e207c / 4 )) of=/dev/null 2>/dev/null; then
+    cat >&2 <<'MSG'
+/dev/mem is not readable. The aspeed kernel only enables it when booted
+with mem.devmem=1. For bring-up, run once and reboot:
+
+    fw_setenv bootargs "$(fw_printenv -n bootargs) mem.devmem=1"
+
+(remove it again later with: fw_setenv bootargs console=ttyS4,115200n8 root=/dev/ram rw)
+MSG
+    exit 1
+fi
+
+# AST2400 GPIO data value registers, 4 ports (32 pins) per word
+declare -A REG=(
+    [ABCD]=0x1e780000 [EFGH]=0x1e780020 [IJKL]=0x1e780070 [MNOP]=0x1e780078
+    [QRST]=0x1e780080 [UVWX]=0x1e780088 [YZAAAB]=0x1e7801e0
+)
+ORDER="ABCD EFGH IJKL MNOP QRST UVWX YZAAAB"
+
+peek() {
+    if command -v devmem >/dev/null 2>&1; then
+        devmem "$1" 32
+    else
+        printf '0x%s\n' "$(dd if=/dev/mem bs=4 count=1 skip=$(( $1 / 4 )) 2>/dev/null |
+            od -An -tx4 | tr -d ' ')"
+    fi
+}
+
+names_for() {
+    case "$1" in
+        ABCD) echo "A B C D" ;; EFGH) echo "E F G H" ;; IJKL) echo "I J K L" ;;
+        MNOP) echo "M N O P" ;; QRST) echo "Q R S T" ;; UVWX) echo "U V W X" ;;
+        YZAAAB) echo "Y Z AA AB" ;;
+    esac
+}
+
+for grp in $ORDER; do
+    val=$(( $(peek "${REG[$grp]}") ))
+    i=0
+    for port in $(names_for "$grp"); do
+        bits=""
+        for pin in 0 1 2 3 4 5 6 7; do
+            bits+="$(( (val >> (i * 8 + pin)) & 1 ))"
+        done
+        printf 'GPIO%-2s 0-7: %s\n' "$port" "$bits"
+        i=$((i + 1))
+    done
+done
+
+echo
+echo "# Named lines (gpioinfo):"
+gpioinfo 2>/dev/null | grep -v 'unnamed' || true

@@ -1,0 +1,423 @@
+== On-chip GPIO table (IO class 14, index: pin attr) ==
+  [  0] GPIOA0    attr=0x0102 in
+  [  1] GPIOA1    attr=0x010b out
+  [  2] GPIOA2    attr=0x0102 in
+  [  3] GPIOA3    attr=0x010a out
+  [  4] GPIOB0    attr=0x0102 in
+  [  5] GPIOB2    attr=0x0102 in
+  [  6] GPIOB3    attr=0x0102 in
+  [  7] GPIOB4    attr=0x0102 in
+  [  8] GPIOB5    attr=0x0102 in
+  [  9] GPIOB6    attr=0x0102 in
+  [ 10] GPIOC0    attr=0x010a out
+  [ 11] GPIOC1    attr=0x010a out
+  [ 12] GPIOD0    attr=0x0102 in
+  [ 13] GPIOD1    attr=0x010c out
+  [ 14] GPIOD2    attr=0x0102 in
+  [ 15] GPIOD3    attr=0x010c out
+  [ 16] GPIOD4    attr=0x0102 in
+  [ 17] GPIOD5    attr=0x010c out
+  [ 18] GPIOE0    attr=0x010a out
+  [ 19] GPIOE2    attr=0x0106 in
+  [ 20] GPIOE3    attr=0x0106 in
+  [ 21] GPIOE4    attr=0x0102 in
+  [ 22] GPIOE5    attr=0x0102 in
+  [ 23] GPIOE6    attr=0x0102 in
+  [ 24] GPIOE7    attr=0x0102 in
+  [ 25] GPIOG0    attr=0x0108 out
+  [ 26] GPIOG1    attr=0x010c out
+  [ 27] GPIOG2    attr=0x010a out
+  [ 28] GPIOG3    attr=0x010a out
+  [ 29] GPIOG4    attr=0x0102 in
+  [ 30] GPIOG5    attr=0x0108 out
+  [ 31] GPIOG7    attr=0x0102 in
+  [ 32] GPIOH0    attr=0x0102 in
+  [ 33] GPIOH1    attr=0x0106 in
+  [ 34] GPIOH2    attr=0x0102 in
+  [ 35] GPIOH3    attr=0x0102 in
+  [ 36] GPIOH4    attr=0x0106 in
+  [ 37] GPIOH5    attr=0x0102 in
+  [ 38] GPIOH6    attr=0x0102 in
+  [ 39] GPIOH7    attr=0x0102 in
+  [ 40] GPIOO7    attr=0x010a out
+  [ 41] GPIOP1    attr=0x010a out
+  [ 42] GPIOP2    attr=0x0102 in
+  [ 43] GPIOP4    attr=0x0108 out
+  [ 44] GPIOP6    attr=0x0102 in
+  [ 45] GPIOP7    attr=0x0102 in
+  [ 46] GPIOQ6    attr=0x0102 in
+  [ 47] GPIOQ7    attr=0x0106 in
+  [ 48] GPIOR2    attr=0x010a out
+  [ 49] GPIOR3    attr=0x010a out
+  [ 50] GPIOR4    attr=0x0108 out
+  [ 51] GPIOR5    attr=0x010a out
+  [ 52] GPIOS4    attr=0x0108 out
+  [ 53] GPIOS5    attr=0x0108 out
+  [ 54] SGPIO0    attr=0x0004 in
+  [ 55] SGPIO1    attr=0x0004 in
+  [ 56] SGPIO2    attr=0x0004 in
+  [ 57] SGPIO3    attr=0x0004 in
+  [ 58] SGPIO4    attr=0x0004 in
+  [ 59] SGPIO5    attr=0x0004 in
+  [ 60] SGPIO6    attr=0x0004 in
+  [ 61] SGPIO7    attr=0x0004 in
+  [ 62] SGPIO8    attr=0x0004 in
+  [ 63] SGPIO9    attr=0x0004 in
+  [ 64] SGPIO10   attr=0x0004 in
+  [ 65] SGPIO11   attr=0x0004 in
+  [ 66] SGPIO12   attr=0x0004 in
+  [ 67] SGPIO13   attr=0x0004 in
+  [ 68] SGPIO14   attr=0x0004 in
+  [ 69] SGPIO15   attr=0x0004 in
+  [ 70] SGPIO16   attr=0x0004 in
+  [ 71] SGPIO17   attr=0x0004 in
+  [ 72] SGPIO18   attr=0x0004 in
+  [ 73] SGPIO19   attr=0x0004 in
+  [ 74] SGPIO20   attr=0x0004 in
+  [ 75] SGPIO21   attr=0x0004 in
+  [ 76] SGPIO22   attr=0x0004 in
+  [ 77] SGPIO23   attr=0x0004 in
+  [ 78] SGPIO24   attr=0x0004 in
+  [ 79] SGPIO25   attr=0x0004 in
+  [ 80] SGPIO26   attr=0x0004 in
+  [ 81] SGPIO27   attr=0x0004 in
+  [ 82] SGPIO28   attr=0x0004 in
+  [ 83] SGPIO29   attr=0x0004 in
+  [ 84] SGPIO30   attr=0x0004 in
+  [ 85] SGPIO31   attr=0x0004 in
+  [ 86] SGPIO32   attr=0x0004 in
+  [ 87] SGPIO33   attr=0x0004 in
+  [ 88] SGPIO34   attr=0x0004 in
+  [ 89] SGPIO35   attr=0x0004 in
+  [ 90] SGPIO36   attr=0x0004 in
+  [ 91] SGPIO37   attr=0x0004 in
+  [ 92] SGPIO38   attr=0x0004 in
+  [ 93] SGPIO39   attr=0x0004 in
+  [ 94] SGPIO40   attr=0x0004 in
+  [ 95] SGPIO41   attr=0x0004 in
+  [ 96] SGPIO42   attr=0x0004 in
+  [ 97] SGPIO43   attr=0x0004 in
+  [ 98] SGPIO44   attr=0x0004 in
+  [ 99] SGPIO45   attr=0x0004 in
+  [100] SGPIO46   attr=0x0004 in
+  [101] SGPIO47   attr=0x0004 in
+  [102] SGPIO48   attr=0x0004 in
+  [103] SGPIO49   attr=0x0004 in
+  [104] SGPIO50   attr=0x0004 in
+  [105] SGPIO51   attr=0x0004 in
+  [106] SGPIO52   attr=0x0004 in
+  [107] SGPIO53   attr=0x0004 in
+  [108] SGPIO54   attr=0x0004 in
+  [109] SGPIO55   attr=0x0004 in
+  [110] SGPIO56   attr=0x0004 in
+  [111] SGPIO57   attr=0x0004 in
+  [112] SGPIO58   attr=0x0004 in
+  [113] SGPIO59   attr=0x0004 in
+  [114] SGPIO60   attr=0x0004 in
+  [115] SGPIO61   attr=0x0004 in
+  [116] SGPIO62   attr=0x0004 in
+  [117] SGPIO63   attr=0x0004 in
+  [118] SGPIO64   attr=0x0004 in
+  [119] SGPIO65   attr=0x0004 in
+  [120] SGPIO66   attr=0x0004 in
+  [121] SGPIO67   attr=0x0004 in
+  [122] SGPIO68   attr=0x0004 in
+  [123] SGPIO69   attr=0x0004 in
+  [124] SGPIO70   attr=0x0004 in
+  [125] SGPIO71   attr=0x0004 in
+  [126] SGPIO72   attr=0x0004 in
+  [127] SGPIO73   attr=0x0004 in
+  [128] SGPIO74   attr=0x0004 in
+  [129] SGPIO75   attr=0x0004 in
+  [130] SGPIO76   attr=0x0004 in
+  [131] SGPIO77   attr=0x0004 in
+  [132] SGPIO78   attr=0x0004 in
+  [133] SGPIO79   attr=0x0004 in
+  [134] GPIOP5    attr=0x0108 out
+  [135] GPIOQ4    attr=0x0004 in
+  [136] GPIOQ5    attr=0x0004 in
+  [137] GPIOR6    attr=0x0008 out
+
+== IRQ inputs (IO class 23) ==
+  irq[0] -> GPIOQ6  (134, 1, 32, 0, 13, 65535)
+  irq[1] -> GPIOD0  (24, 1, 0, 0, 13, 65535)
+  irq[2] -> GPIOB4  (12, 1, 32, 0, 13, 65535)
+  irq[3] -> GPIOB6  (14, 1, 0, 0, 13, 65535)
+  irq[4] -> GPIOB3  (11, 1, 32, 0, 13, 65535)
+
+== LED outputs (IO class 24, field0 = GPIO-table index) ==
+  led[0] -> gpio[10] = GPIOC0  (10, 0, 33024, 0, 14, 65535)
+  led[1] -> gpio[11] = GPIOC1  (11, 0, 256, 0, 14, 65535)
+  led[2] -> gpio[25] = GPIOG0  (25, 1028, 256, 0, 14, 65535)
+  led[3] -> gpio[26] = GPIOG1  (26, 0, 256, 0, 14, 65535)
+  led[4] -> gpio[27] = GPIOG2  (27, 514, 0, 1, 14, 65535)
+  led[5] -> gpio[28] = GPIOG3  (28, 514, 0, 1, 14, 65535)
+
+== Power control (IO class 18) ==
+  power on/off out  gpio[13] = GPIOD1
+  power off out     gpio[13] = GPIOD1
+  reset out         gpio[15] = GPIOD3
+  power-good in     gpio[32] = GPIOH0
+  power-on pulse  500 ms
+  force-off hold  6000 ms
+  reset pulse     500 ms
+
+== KCS (IO class 2): LPC I/O 0xca2 ==
+
+== Logical IO ids (IX_fl.bin) ==
+  0x8000 class=25 idx=  2 GPIOG0
+  0x8001 class=15 idx= 17 GPIOD5
+  0x8002 class=25 idx=  3 GPIOG1
+  0x8005 class=15 idx= 46 GPIOQ6
+  0x8006 class=15 idx= 26 GPIOG1
+  0x8007 class=24 idx=  0 GPIOQ6
+  0x8008 class=15 idx= 13 GPIOD1
+  0x8009 class=27 idx= 16 
+  0x800a class=27 idx= 17 
+  0x800b class=27 idx= 18 
+  0x800c class=27 idx= 19 
+  0x800d class=27 idx= 20 
+  0x800e class=27 idx= 21 
+  0x800f class=27 idx= 22 
+  0x8010 class=27 idx= 23 
+  0x8011 class=27 idx= 24 
+  0x8012 class=27 idx= 25 
+  0x8013 class=27 idx= 26 
+  0x8014 class=27 idx= 27 
+  0x8015 class=27 idx= 28 
+  0x8016 class=27 idx= 29 
+  0x8017 class=27 idx= 30 
+  0x8018 class=27 idx= 31 
+  0x8019 class=15 idx=  3 GPIOA3
+  0x801a class=15 idx= 27 GPIOG2
+  0x801b class=25 idx=  4 GPIOG2
+  0x801c class=15 idx= 28 GPIOG3
+  0x801d class=25 idx=  5 GPIOG3
+  0x801e class=15 idx= 11 GPIOC1
+  0x801f class=15 idx= 43 GPIOP4
+  0x8020 class=27 idx= 32 
+  0x8021 class=27 idx= 33 
+  0x8022 class=27 idx= 34 
+  0x8023 class=27 idx= 35 
+  0x8024 class=15 idx= 54 SGPIO0
+  0x8025 class=15 idx= 62 SGPIO8
+  0x8026 class=15 idx= 48 GPIOR2
+  0x8027 class=15 idx= 52 GPIOS4
+  0x8028 class=15 idx= 53 GPIOS5
+  0x8029 class=25 idx=  0 GPIOC0
+  0x802a class=15 idx= 41 GPIOP1
+  0x802b class=15 idx=134 GPIOP5
+  0x802c class=15 idx=  0 GPIOA0
+  0x802d class=15 idx=  1 GPIOA1
+  0x802e class=24 idx=  1 GPIOD0
+  0x802f class=24 idx=  2 GPIOB4
+  0x8030 class=15 idx=135 GPIOQ4
+  0x8031 class=24 idx=  3 GPIOB6
+  0x8032 class=15 idx=137 GPIOR6
+  0x8033 class=24 idx=  4 GPIOB3
+
+== Sensors with on-chip / I2C sources (IS_fl.bin) ==
+  sensor 0xe4  i2c6 0x7f (7-bit) chan 0x00 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xe5  i2c6 0x7f (7-bit) chan 0x04 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xe6  i2c6 0x7f (7-bit) chan 0x20 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xe7  i2c6 0x7f (7-bit) chan 0x24 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xe8  i2c6 0x7f (7-bit) chan 0x40 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xe9  i2c6 0x7f (7-bit) chan 0x44 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xea  i2c6 0x7f (7-bit) chan 0x60 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xeb  i2c6 0x7f (7-bit) chan 0x64 via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0x21  i2c2 0x16 (7-bit) chan 0x00 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x22  i2c2 0x16 (7-bit) chan 0x01 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x01  i2c2 0x16 (7-bit) chan 0x02 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x02  i2c2 0x16 (7-bit) chan 0x03 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x03  i2c2 0x16 (7-bit) chan 0x04 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x04  i2c2 0x16 (7-bit) chan 0x05 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x05  i2c2 0x16 (7-bit) chan 0x06 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x06  i2c2 0x16 (7-bit) chan 0x07 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x07  i2c2 0x16 (7-bit) chan 0x08 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x08  i2c2 0x16 (7-bit) chan 0x09 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x09  i2c2 0x16 (7-bit) chan 0x0a via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x0a  i2c2 0x16 (7-bit) chan 0x0b via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x0b  i2c2 0x16 (7-bit) chan 0x0c via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x0c  i2c2 0x16 (7-bit) chan 0x0d via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x11  i2c2 0x16 (7-bit) chan 0x0e via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x12  i2c2 0x16 (7-bit) chan 0x0f via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x13  i2c2 0x16 (7-bit) chan 0x10 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x14  i2c2 0x16 (7-bit) chan 0x11 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x15  i2c2 0x16 (7-bit) chan 0x12 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x16  i2c2 0x16 (7-bit) chan 0x13 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x17  i2c2 0x16 (7-bit) chan 0x14 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x18  i2c2 0x16 (7-bit) chan 0x15 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x19  i2c2 0x16 (7-bit) chan 0x16 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x1a  i2c2 0x16 (7-bit) chan 0x17 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x1b  i2c2 0x16 (7-bit) chan 0x18 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x1c  i2c2 0x16 (7-bit) chan 0x19 via G_sGenericCPUMem_I2CTEMP_IOSAPI
+  sensor 0x2f  i2c2 0x16 (7-bit) chan 0x08 via G_sMESensor_I2CTEMP_IOSAPI
+  sensor 0x23  i2c4 0x2d (7-bit) chan 0x29 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x24  i2c4 0x2d (7-bit) chan 0x2a via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xa0  i2c10 0x70 (7-bit) chan 0x8d via G_sIR3563B_I2CTEMP_IOSAPI
+  sensor 0xa2  i2c10 0x32 (7-bit) chan 0x98 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xa3  i2c10 0x34 (7-bit) chan 0x98 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xa1  i2c11 0x70 (7-bit) chan 0x8d via G_sIR3563B_I2CTEMP_IOSAPI
+  sensor 0xa4  i2c11 0x32 (7-bit) chan 0x98 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xa5  i2c11 0x34 (7-bit) chan 0x98 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x30  i2c5 0x4f (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x31  i2c7 0x2e (7-bit) chan 0x26 via G_sOEMADT7476_I2CTEMP_IOSAPI
+  sensor 0x2b  i2c7 0x5c (7-bit) chan 0x8d via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x2c  i2c7 0x5c (7-bit) chan 0x8f via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x28  i2c7 0x2c (7-bit) chan 0x20 via G_sOEMW83795_I2CTEMP_IOSAPI
+  sensor 0x29  i2c7 0x2c (7-bit) chan 0x21 via G_sOEMW83795_I2CTEMP_IOSAPI
+  sensor 0x2a  i2c7 0x4f (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x2d  i2c7 0x5c (7-bit) chan 0x8b via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x26  i2c2 0x4f (7-bit) chan 0x10 via G_sOEMAPM_I2CTEMP_IOSAPI
+  sensor 0xc1  i2c7 0x48 (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xc2  i2c7 0x4a (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0xc3  i2c7 0x4b (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x32  i2c4 0x4f (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x33  i2c4 0x4c (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x34  i2c4 0x4d (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x35  i2c4 0x4e (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x67  i2c5 0x4e (7-bit) chan 0x00 via G_sOEMIT8732_I2CTEMP_IOSAPI
+  sensor 0x1f  i2c6 0x49 (7-bit) chan 0x00 via G_sGBTTMP75_I2CTEMP_IOSAPI
+  sensor 0x20  i2c6 0x4a (7-bit) chan 0x00 via G_sGBTTMP75_I2CTEMP_IOSAPI
+  sensor 0xec  i2c6 0x4a (7-bit) chan 0x0e via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xed  i2c6 0x4a (7-bit) chan 0x2e via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xee  i2c6 0x4a (7-bit) chan 0x4e via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0xef  i2c6 0x4a (7-bit) chan 0x6e via G_sGBTGPGPU_I2CTEMP_IOSAPI
+  sensor 0x0d  i2c7 0x5c (7-bit) chan 0x8d via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x0e  i2c7 0x5c (7-bit) chan 0x8d via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x0f  i2c7 0x5c (7-bit) chan 0x8d via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x1d  i2c7 0x5c (7-bit) chan 0x8d via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0x1e  i2c7 0x5c (7-bit) chan 0x8f via G_sOEMADT7462_I2CTEMP_IOSAPI
+  sensor 0xde  i2c6 0x7f (7-bit) chan 0x00 via G_sBTthmlmonitor_I2CTEMP_IOSAPI
+  sensor 0xdf  i2c6 0x7f (7-bit) chan 0x00 via G_sBTthmlmonitor_I2CTEMP_IOSAPI
+  sensor 0xe0  i2c6 0x7f (7-bit) chan 0x00 via G_sBTthmlmonitor_I2CTEMP_IOSAPI
+  sensor 0xdd  i2c6 0x7f (7-bit) chan 0x00 via G_sBTthmlupdater_I2CTEMP_IOSAPI
+  sensor 0x60  tach 0
+  sensor 0x61  tach 1
+  sensor 0x64  tach 4
+  sensor 0x65  tach 5
+  sensor 0x62  tach 2
+  sensor 0x63  tach 3
+  sensor 0x66  tach 6
+  sensor 0x6f  i2c7 0x2e (7-bit) chan 0x28 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x71  i2c7 0x2e (7-bit) chan 0x2a via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x73  i2c7 0x2e (7-bit) chan 0x2c via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x75  i2c7 0x2e (7-bit) chan 0x2e via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x6c  i2c7 0x5c (7-bit) chan 0x98 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x6d  i2c7 0x5c (7-bit) chan 0xa4 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x6e  i2c7 0x5c (7-bit) chan 0x9a via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x70  i2c7 0x5c (7-bit) chan 0x9c via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x72  i2c7 0x5c (7-bit) chan 0x9e via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x74  i2c7 0x5c (7-bit) chan 0xa2 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x76  i2c7 0x5c (7-bit) chan 0xa6 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x77  i2c7 0x5c (7-bit) chan 0xa8 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7c  i2c7 0x5c (7-bit) chan 0x98 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7d  i2c7 0x5c (7-bit) chan 0x9a via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7e  i2c7 0x5c (7-bit) chan 0x9c via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7f  i2c7 0x5c (7-bit) chan 0x9e via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x80  i2c7 0x5c (7-bit) chan 0xa2 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x81  i2c7 0x5c (7-bit) chan 0xa4 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x82  i2c7 0x5c (7-bit) chan 0xa6 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x83  i2c7 0x5c (7-bit) chan 0xa8 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x78  i2c7 0x2c (7-bit) chan 0x28 via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x79  i2c7 0x2c (7-bit) chan 0x2a via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7a  i2c7 0x2c (7-bit) chan 0x2c via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x7b  i2c7 0x2c (7-bit) chan 0x2e via G_sGBTBPB_I2CFAN_IOSAPI
+  sensor 0x40  ADC channel 0
+  sensor 0x41  ADC channel 1
+  sensor 0x42  ADC channel 2
+  sensor 0x43  ADC channel 3
+  sensor 0x44  ADC channel 4
+  sensor 0x45  ADC channel 5
+  sensor 0x46  ADC channel 6
+  sensor 0x47  ADC channel 7
+  sensor 0x48  ADC channel 8
+  sensor 0x49  ADC channel 9
+  sensor 0x4a  ADC channel 10
+  sensor 0x4b  ADC channel 11
+  sensor 0x4c  ADC channel 12
+  sensor 0x4d  ADC channel 13
+  sensor 0x4e  ADC channel 14
+  sensor 0x4f  ADC channel 15
+  sensor 0xfb  i2c13 0x40 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd8  i2c13 0x40 (7-bit) chan 0x54 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf0  i2c13 0x41 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xcd  i2c13 0x41 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf1  i2c13 0x44 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xce  i2c13 0x44 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xfc  i2c13 0x45 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd9  i2c13 0x45 (7-bit) chan 0x54 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xfd  i2c14 0x41 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xda  i2c14 0x41 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xfe  i2c14 0x44 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xdb  i2c14 0x44 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf2  i2c14 0x45 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xcf  i2c14 0x45 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf4  i2c15 0x40 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd1  i2c15 0x40 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf3  i2c15 0x41 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd0  i2c15 0x41 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf6  i2c15 0x44 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd3  i2c15 0x44 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf5  i2c15 0x45 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd2  i2c15 0x45 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf8  i2c16 0x40 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd5  i2c16 0x40 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf7  i2c16 0x41 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd4  i2c16 0x41 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xfa  i2c16 0x44 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd7  i2c16 0x44 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xf9  i2c16 0x45 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xd6  i2c16 0x45 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x3c  i2c4 0x2d (7-bit) chan 0x20 via G_sOEMIT8732_I2CADC_IOSAPI
+  sensor 0x3e  i2c4 0x2d (7-bit) chan 0x21 via G_sOEMIT8732_I2CADC_IOSAPI
+  sensor 0x3f  i2c4 0x2d (7-bit) chan 0x24 via G_sOEMIT8732_I2CADC_IOSAPI
+  sensor 0x3d  i2c4 0x2d (7-bit) chan 0x20 via G_sOEMIT8732_I2CADC_IOSAPI
+  sensor 0xa6  i2c10 0x70 (7-bit) chan 0x88 via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xa7  i2c10 0x70 (7-bit) chan 0x8b via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xa8  i2c10 0x70 (7-bit) chan 0x8c via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xac  i2c10 0x32 (7-bit) chan 0x93 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xad  i2c10 0x32 (7-bit) chan 0x94 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xae  i2c10 0x32 (7-bit) chan 0x96 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xaf  i2c10 0x32 (7-bit) chan 0x97 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb0  i2c10 0x34 (7-bit) chan 0x93 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb1  i2c10 0x34 (7-bit) chan 0x94 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb2  i2c10 0x34 (7-bit) chan 0x96 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb3  i2c10 0x34 (7-bit) chan 0x97 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xa9  i2c11 0x70 (7-bit) chan 0x88 via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xaa  i2c11 0x70 (7-bit) chan 0x8b via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xab  i2c11 0x70 (7-bit) chan 0x8c via G_sIR3563B_I2CADC_IOSAPI
+  sensor 0xb4  i2c11 0x32 (7-bit) chan 0x93 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb5  i2c11 0x32 (7-bit) chan 0x94 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb6  i2c11 0x32 (7-bit) chan 0x96 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb7  i2c11 0x32 (7-bit) chan 0x97 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb8  i2c11 0x34 (7-bit) chan 0x93 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xb9  i2c11 0x34 (7-bit) chan 0x94 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xba  i2c11 0x34 (7-bit) chan 0x96 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0xbb  i2c11 0x34 (7-bit) chan 0x97 via G_sGenericAnalog_I2CADC_IOSAPI
+  sensor 0x36  i2c7 0x40 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x3a  i2c7 0x40 (7-bit) chan 0x54 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x37  i2c7 0x46 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x3b  i2c7 0x46 (7-bit) chan 0x34 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xcc  i2c7 0x40 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xc0  i2c7 0x40 (7-bit) chan 0x04 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x38  i2c1 0x40 (7-bit) chan 0x02 via G_sINA219_I2CADC_IOSAPI
+  sensor 0x39  i2c1 0x40 (7-bit) chan 0x64 via G_sINA219_I2CADC_IOSAPI
+  sensor 0xc4  i2c0 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0xc5  i2c0 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0xc6  i2c0 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0xc7  i2c0 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0x9a  i2c255 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0x9b  i2c255 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0x8e  i2c255 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0x8f  i2c255 0x00 (7-bit) chan 0x00 via G_sGeneric_PMBUS_IOSAPI
+  sensor 0x84  i2c0 0x00 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x85  i2c0 0x00 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x86  i2c0 0x01 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x87  i2c0 0x01 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x88  i2c0 0x02 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x89  i2c0 0x02 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x8a  i2c0 0x03 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x8b  i2c0 0x03 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x8c  i2c0 0x04 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
+  sensor 0x8d  i2c0 0x04 (7-bit) chan 0x00 via G_sIntelNVMeSSD_I2CTEMP_IOSAPI
